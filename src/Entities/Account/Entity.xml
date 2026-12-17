@@ -17,7 +17,7 @@
           <Type>nvarchar</Type>
           <Name>pli_sigla_cliente</Name>
           <LogicalName>pli_sigla_cliente</LogicalName>
-          <RequiredLevel>none</RequiredLevel>
+          <RequiredLevel>applicationrequired</RequiredLevel>
           <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
           <ImeMode>auto</ImeMode>
           <ValidForUpdateApi>1</ValidForUpdateApi>
