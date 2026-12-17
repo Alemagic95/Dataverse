@@ -84,6 +84,8 @@
     <RootComponents>
       <RootComponent type="1" schemaName="account" behavior="0" />
       <RootComponent type="1" schemaName="pli_trattativa" behavior="0" />
+      <RootComponent type="62" schemaName="pli_Plinning" behavior="0" />
+      <RootComponent type="80" schemaName="pli_Plinning" behavior="0" />
       <RootComponent type="9" schemaName="pli_tipologiacommessa" behavior="0" />
     </RootComponents>
     <MissingDependencies>
@@ -110,6 +112,18 @@
           <package appName="Power Pages Core Package" version="1.1.2610.283">PowerPages_Core (1.1.2610.283)</package>
         </Required>
         <Dependent type="10" schemaName="powerpagecomponent_mspp_webrole_account" displayName="powerpagecomponent_mspp_webrole_account" parentSchemaName="powerpagecomponent" parentDisplayName="Componente del sito" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="msdyn_/Images/AppModule_Default_Icon.png" displayName="msdyn_/Images/AppModule_Default_Icon.png" solution="AppModuleWebResources (2.5)">
+          <package appName="AppModule Web Resources Package" version="2.5">AppModuleWebResources (2.5)</package>
+        </Required>
+        <Dependent type="80" schemaName="pli_Plinning" displayName="Plinning" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="SettingDefinition" displayName="AppChannel" solution="msdyn_AppFrameworkInfraExtensions (1.0.0.28)" id.uniquename="AppChannel">
+          <package appName="PowerAppsAppFramework Package" version="1.0.0.30">PowerAppsAppFramework_Anchor (1.0.0.30)</package>
+        </Required>
+        <Dependent type="AppSetting" displayName="parentappmoduleid.uniquename=pli_Plinning,settingdefinitionid.uniquename=AppChannel" id.parentappmoduleid.uniquename="pli_Plinning" id.settingdefinitionid.uniquename="AppChannel" />
       </MissingDependency>
     </MissingDependencies>
   </SolutionManifest>

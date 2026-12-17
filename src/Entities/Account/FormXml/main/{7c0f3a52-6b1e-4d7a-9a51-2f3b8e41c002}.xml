@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{7c0f3a52-6b1e-4d7a-9a51-2f3b8e41c002}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls" showImage="false">
+      <tabs>
+        <tab name="tab_cliente" verticallayout="true" id="{42d06e45-97cc-4815-8329-4fa6929d4ead}" IsUserDefined="1" visible="true" labelid="{2ad270e9-73f5-41fa-af7b-2ae7e5b98112}" expanded="true">
+          <labels>
+            <label description="Cliente" languagecode="1040" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="sec_anagrafica" showlabel="true" showbar="false" locklevel="0" id="{aaf208f1-b851-40a8-b427-f1bf0287efce}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Anagrafica" languagecode="1040" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{9ef13e82-b511-4f5d-905d-0cf986d88367}" labelid="{52bb6251-f641-45f1-a3c8-f1544032ee3c}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Nome account" languagecode="1040" />
+                        </labels>
+                        <control id="name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{24ef68b0-032e-4fd2-88dd-742bb60bd675}" labelid="{434a8fde-c478-4dfb-bfa7-0bd96816ba5d}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Sigla cliente" languagecode="1040" />
+                        </labels>
+                        <control id="pli_sigla_cliente" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="pli_sigla_cliente" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7274ddd4-5265-4d12-b1cb-57df16f0f818}" labelid="{dc024f15-97e9-4ca2-89cf-323ec328561c}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Telefono" languagecode="1040" />
+                        </labels>
+                        <control id="telephone1" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="telephone1" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b10e1c67-d485-4dcf-b97f-ca6f95ae5c11}" labelid="{b463cf05-f681-4349-b9e2-1461debe5cb2}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Sito Web" languagecode="1040" />
+                        </labels>
+                        <control id="websiteurl" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="websiteurl" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="sec_trattative" showlabel="true" showbar="false" locklevel="0" id="{881b2b4d-db6a-478b-8adc-a47a03bb34ba}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Trattative del cliente" languagecode="1040" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{63323023-848b-4c24-86e8-491c9bea5e57}" labelid="{b9afadd9-61fa-4803-897d-0f2cf465b92f}" showlabel="true" locklevel="0" rowspan="8" colspan="1" auto="false">
+                        <labels>
+                          <label description="Trattative commerciali" languagecode="1040" />
+                        </labels>
+                        <control id="grid_trattative" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{e910f7ce-6f96-419b-893a-d80e93b75edf}">
+                          <parameters>
+                            <ViewId>{5b2ae97c-3da3-4886-90a8-9536ab32f812}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>pli_Trattativa_Cliente_Account</RelationshipName>
+                            <TargetEntityType>pli_trattativa</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>5</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{39832701-d8e3-4c34-ad54-fad8c12c2b0d}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{04b893d1-c294-4ebc-bc82-00163cbc6d8c}" labelid="{d2f71eb9-b7a4-4fd1-afc4-6db15835c32c}" showlabel="true" locklevel="0">
+              <labels>
+                <label description="Sigla cliente" languagecode="1040" />
+              </labels>
+              <control id="header_pli_sigla_cliente" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="pli_sigla_cliente" disabled="false" />
+            </cell>
+            <cell id="{969705cc-0fd7-48e5-bfbf-f09f766933e5}" labelid="{f5ac4f9c-6d97-4af3-b60c-9ac91ccd97ea}" showlabel="true" locklevel="0">
+              <labels>
+                <label description="Proprietario" languagecode="1040" />
+              </labels>
+              <control id="header_ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Cliente - Plinning" languagecode="1040" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Modulo essenziale del cliente per l'app Plinning" languagecode="1040" />
+    </Descriptions>
+  </systemform>
+</forms>

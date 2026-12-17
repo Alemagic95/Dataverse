@@ -10,7 +10,11 @@
     <layoutxml>
       <grid name="resultset" jump="pli_codicetrattativa" select="1" icon="1" preview="1">
         <row name="result" id="pli_trattativaid">
-          <cell name="pli_codicetrattativa" width="300" />
+          <cell name="pli_codicetrattativa" width="150" />
+          <cell name="pli_cliente" width="200" />
+          <cell name="pli_tipologiacommessa" width="120" />
+          <cell name="pli_budgetordine" width="130" />
+          <cell name="pli_statotrattativa" width="150" />
           <cell name="createdon" width="125" />
         </row>
       </grid>
@@ -21,8 +25,12 @@
         <entity name="pli_trattativa">
           <attribute name="pli_trattativaid" />
           <attribute name="pli_codicetrattativa" />
+          <attribute name="pli_cliente" />
+          <attribute name="pli_tipologiacommessa" />
+          <attribute name="pli_budgetordine" />
+          <attribute name="pli_statotrattativa" />
           <attribute name="createdon" />
-          <order attribute="pli_codicetrattativa" descending="false" />
+          <order attribute="createdon" descending="true" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
@@ -31,7 +39,7 @@
     </fetchxml>
     <IntroducedVersion>1.0.0.0</IntroducedVersion>
     <LocalizedNames>
-      <LocalizedName description="Trattative commerciali attivi/e" languagecode="1040" />
+      <LocalizedName description="Trattative commerciali attive" languagecode="1040" />
     </LocalizedNames>
   </savedquery>
 </savedqueries>

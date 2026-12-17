@@ -1,0 +1,195 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{7c0f3a52-6b1e-4d7a-9a51-2f3b8e41c001}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls" showImage="false">
+      <tabs>
+        <tab name="tab_generale" verticallayout="true" id="{22a4db5b-671b-4c78-8058-1bd82042358e}" IsUserDefined="1" visible="true" labelid="{71195c6c-52b1-401d-8436-62edd6b91a98}" expanded="true">
+          <labels>
+            <label description="Generale" languagecode="1040" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="sec_dati" showlabel="true" showbar="false" locklevel="0" id="{7760a7a2-7611-4ab6-9c9a-6cb0dd253938}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Dati trattativa" languagecode="1040" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{66afa37c-ca12-4d57-91c1-f26d8b1d5c47}" labelid="{db8f5f83-7831-46aa-bdbb-1d84d69f3518}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Codice trattativa" languagecode="1040" />
+                        </labels>
+                        <control id="pli_codicetrattativa" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="pli_codicetrattativa" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{46e2f320-2b82-4fa1-972a-4128b2d8d658}" labelid="{b9407e7d-e480-4485-b95d-a05f92f15bbb}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Cliente" languagecode="1040" />
+                        </labels>
+                        <control id="pli_cliente" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="pli_cliente" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{fc591c21-4234-4231-9da0-ae2cd1877c87}" labelid="{5c7ad85e-3b13-4880-97f8-c9f4d5eb1411}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Rif. ordine" languagecode="1040" />
+                        </labels>
+                        <control id="pli_rifordine" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="pli_rifordine" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{977c68d3-17ff-4ae7-b588-d52115c7290b}" labelid="{b72f7528-8741-4cde-91b1-0638d97170df}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Rif. trattativa" languagecode="1040" />
+                        </labels>
+                        <control id="pli_riftrattativa" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="pli_riftrattativa" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="sec_economici" showlabel="true" showbar="false" locklevel="0" id="{ca4bce04-698c-44e8-9111-a4a3ea14ab48}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Dati economici" languagecode="1040" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{27d9d56a-c8cf-406c-aca1-367b9ec829e2}" labelid="{bd7b95d8-ebf3-4727-bc2b-02f926627eb0}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Budget ordine" languagecode="1040" />
+                        </labels>
+                        <control id="pli_budgetordine" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="pli_budgetordine" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{691a164e-68a3-4abc-b904-92267b624c49}" labelid="{87015caa-def7-47c8-8b97-08728010afa1}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Valuta" languagecode="1040" />
+                        </labels>
+                        <control id="transactioncurrencyid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="transactioncurrencyid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d1f3abee-82d8-4e07-89df-530839ab924f}" labelid="{ba458103-3a8c-43c9-b15b-9f6796db9d11}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Budget ordine (EUR)" languagecode="1040" />
+                        </labels>
+                        <control id="pli_budgetordine_base" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="pli_budgetordine_base" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{bc30fe7f-9ad9-4084-a912-07c1359ba1c7}" labelid="{b2705194-7be1-493b-bcba-3560af7c1ab2}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Tasso di cambio" languagecode="1040" />
+                        </labels>
+                        <control id="exchangerate" classid="{C3EFE0C3-0EC6-42be-8349-CBD9079DFD8E}" datafieldname="exchangerate" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{bc88ab0f-d95e-4df7-99ca-e02ce39101ee}" labelid="{8bf5dfd2-4865-4db5-a0e9-8bac8addb46e}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Giornate stimate" languagecode="1040" />
+                        </labels>
+                        <control id="pli_giornatestimate" classid="{C3EFE0C3-0EC6-42be-8349-CBD9079DFD8E}" datafieldname="pli_giornatestimate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_info" verticallayout="true" id="{7b0b7a09-9572-41db-a81d-8cfc55333213}" IsUserDefined="1" visible="true" labelid="{b4d42d5e-065b-4e1b-8245-5c76dba73c75}" expanded="true">
+          <labels>
+            <label description="Informazioni" languagecode="1040" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="sec_audit" showlabel="true" showbar="false" locklevel="0" id="{380ef542-b99b-44b9-996e-aa7bb17ab50f}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Creazione e modifica" languagecode="1040" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{133bea67-fd0e-48e8-b380-78aacb659d39}" labelid="{60f43dde-d334-4b3f-90eb-9df4b078799f}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Data creazione" languagecode="1040" />
+                        </labels>
+                        <control id="createdon" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="createdon" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2349e483-60af-449d-9bf7-ce44dcb3abd3}" labelid="{e9a638d8-015d-4fb4-be3f-d130b3ab251b}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Autore" languagecode="1040" />
+                        </labels>
+                        <control id="createdby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="createdby" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a82856c4-e3ca-40c4-ae41-bfa4e842ba59}" labelid="{3dceae78-38b8-45e4-bd21-98f22fe9dd83}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Data modifica" languagecode="1040" />
+                        </labels>
+                        <control id="modifiedon" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="modifiedon" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c40fdc29-8119-4331-af87-2b8d93fb4e22}" labelid="{ee8be544-b24f-4be1-9174-72e61524a227}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Autore modifica" languagecode="1040" />
+                        </labels>
+                        <control id="modifiedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="modifiedby" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{7669fcbb-fda8-4dd2-b6ec-814ea28dbd2d}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{8e3b5d47-3b9d-41bf-8e28-ac66df11573e}" labelid="{93ecab1b-459d-4ee3-b003-c06057b758ff}" showlabel="true" locklevel="0">
+              <labels>
+                <label description="Stato trattativa" languagecode="1040" />
+              </labels>
+              <control id="header_pli_statotrattativa" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="pli_statotrattativa" disabled="false" />
+            </cell>
+            <cell id="{15b39bb3-0b50-4390-85a6-84ec3645a6d4}" labelid="{dbccc717-207e-41ef-a151-97d5078bc325}" showlabel="true" locklevel="0">
+              <labels>
+                <label description="Tipologia commessa" languagecode="1040" />
+              </labels>
+              <control id="header_pli_tipologiacommessa" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="pli_tipologiacommessa" disabled="false" />
+            </cell>
+            <cell id="{9996b362-dbb6-4e77-8542-f5972a491838}" labelid="{443126ff-0a5c-4838-9ba4-caf8e326cd37}" showlabel="true" locklevel="0">
+              <labels>
+                <label description="Proprietario" languagecode="1040" />
+              </labels>
+              <control id="header_ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Trattativa commerciale" languagecode="1040" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Modulo di inserimento della trattativa per il commerciale" languagecode="1040" />
+    </Descriptions>
+  </systemform>
+</forms>
