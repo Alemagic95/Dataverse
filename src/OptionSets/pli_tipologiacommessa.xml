@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="pli_tipologiacommessa" localizedName="Tipologia commessa" description="ModalitÃ  contrattuale della commessa" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <ExternalTypeName></ExternalTypeName>
+  <displaynames>
+    <displayname description="Tipologia commessa" languagecode="1040" />
+  </displaynames>
+  <Descriptions>
+    <Description description="ModalitÃ  contrattuale della commessa" languagecode="1040" />
+  </Descriptions>
+  <options>
+    <option value="218240000" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="T&amp;M" languagecode="1040" />
+      </labels>
+      <Descriptions>
+        <Description description="Time and Material" languagecode="1040" />
+      </Descriptions>
+    </option>
+    <option value="218240001" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="A corpo" languagecode="1040" />
+      </labels>
+      <Descriptions>
+        <Description description="Prezzo fisso" languagecode="1040" />
+      </Descriptions>
+    </option>
+  </options>
+</optionset>

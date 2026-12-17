@@ -1,0 +1,346 @@
+=====================================================================
+ PLINNING - RECAP PROCEDURALE DELLA SESSIONE DEL 16/12/2026
+ Setup dell'ambiente di lavoro e metodo di sviluppo su Dataverse
+=====================================================================
+
+INDICE
+  1. Obiettivo e scelta dell'approccio
+  2. Installazione degli strumenti sul PC
+  3. Connessione all'ambiente DEV
+  4. Identita, privilegi e sicurezza (concetti)
+  5. La cartella di progetto in locale
+  6. Editore, prefisso e soluzione
+  7. Il ciclo di costruzione e deploy
+  8. Cosa abbiamo costruito (Passo 1)
+  9. Lezioni imparate
+ 10. Comandi di riferimento
+ 11. Cose da fare (prossimi passi)
+
+
+---------------------------------------------------------------------
+1. OBIETTIVO E SCELTA DELL'APPROCCIO
+---------------------------------------------------------------------
+Obiettivo: far costruire a Claude tabelle, relazioni e app (Model-Driven
+ed eventualmente Canvas) in Dataverse, lavorando "da sviluppatore".
+
+Due strade valutate:
+  a) Connettore MCP di Dataverse
+     - comodo per interrogare i dati "conversando";
+     - dal 15/12/2025 Microsoft addebita le chiamate MCP fatte da client
+       esterni (come Claude) in Copilot Credits, salvo licenze idonee
+       (es. Dynamics 365 Premium, Microsoft 365 Copilot).
+  b) Power Platform CLI ("pac") + file di soluzione   <-- SCELTA
+     - usa le normali API di Dataverse, coperte dalle licenze esistenti:
+       nessun costo aggiuntivo;
+     - il lavoro e' fatto di file versionabili con Git;
+     - stesso formato delle soluzioni che si esportano dal portale.
+
+Regola di lavoro concordata:
+  brainstorming -> proposta -> conferma esplicita -> esecuzione di UN
+  passo -> verifica/validazione -> passo successivo.
+  Claude non procede oltre il passo confermato.
+
+
+---------------------------------------------------------------------
+2. INSTALLAZIONE DEGLI STRUMENTI SUL PC
+---------------------------------------------------------------------
+Strumenti installati con winget (il gestore pacchetti di Windows):
+
+  - Microsoft Power Platform CLI ("pac"), versione 2.17.1
+      winget install --id Microsoft.PowerAppsCLI
+      pac install latest
+    Percorso: %LOCALAPPDATA%\Microsoft\PowerAppsCLI\pac.cmd
+
+  - Git per Windows, versione 2.56.1
+      winget install --id Git.Git
+    (ha richiesto la conferma di Windows/UAC: si installa per tutto il PC)
+
+Cos'e' pac: lo strumento ufficiale Microsoft per gestire la Power Platform
+da riga di comando (terminale). Non ha finestre: si usa scrivendo comandi.
+Analogia: e' come la connessione Python -> SQL Server: un client che
+traduce i comandi in chiamate API verso Dataverse.
+
+Si puo' usare dal terminale di Windows o dal terminale di VS Code
+(menu Terminale -> Nuovo terminale). In alternativa esiste l'estensione
+VS Code "Power Platform Tools", che include pac e un pannello grafico.
+
+
+---------------------------------------------------------------------
+3. CONNESSIONE ALL'AMBIENTE DEV
+---------------------------------------------------------------------
+Comando eseguito (il login Microsoft lo fa l'utente, Claude non vede
+password ne' token):
+
+  pac auth create --name DEV --environment https://org3e751178.crm4.dynamics.com
+
+Risultato:
+  - profilo "DEV", unico profilo salvato e attivo;
+  - ambiente "Ambiente di Alessandro Silva" (lingua base: italiano 1040,
+    valuta base: euro);
+  - l'utente ha il ruolo "Amministratore di sistema".
+
+Concetti chiave:
+  - Il login autentica la PERSONA nel tenant (Entra ID), non il singolo
+    ambiente. Con lo stesso login si potrebbero vedere altri ambienti a
+    cui l'account ha accesso (pac env list).
+  - Il profilo resta salvato sul PC finche' non lo si rimuove (a
+    differenza di una connessione Python che si chiude a fine script).
+  - "Lavorare solo su DEV" e' quindi una regola di lavoro. Per renderla
+    una barriera tecnica: account dedicato, oppure registrazione app
+    (service principal) aggiunta SOLO all'ambiente DEV.
+  - Registrazione app: si autentica con ID app + tenant + secret. Il
+    secret lo inserisce l'utente nel terminale, mai in chat ne' in Git.
+    Consigliata un'app DEDICATA a questo progetto (ruolo System
+    Customizer, solo ambiente DEV, secret a scadenza breve).
+
+Comandi per gestire la connessione:
+  pac auth list                 elenca i profili salvati
+  pac auth select --index N     cambia profilo attivo
+  pac auth delete --index N     rimuove un profilo ("scollegarsi")
+  pac auth clear                rimuove tutti i profili
+  pac org who                   mostra utente e ambiente collegati
+
+
+---------------------------------------------------------------------
+4. IDENTITA, PRIVILEGI E SICUREZZA (CONCETTI)
+---------------------------------------------------------------------
+Differenza fondamentale rispetto a un'app classica:
+  - App classica: l'utente non tocca il database; l'app si collega con
+    un account di servizio e l'interfaccia E' la sicurezza.
+  - Dataverse: ogni utente si collega con la PROPRIA identita'; i
+    permessi sono definiti sui DATI, non sull'app. L'app e' solo una
+    finestra. (In SQL: ogni utente ha il suo login con i suoi GRANT.)
+
+Privilegi per una persona che lavora "con Claude" in DEV:
+  - account nel tenant (interno o guest B2B) + licenza adeguata;
+  - ruolo di sicurezza nell'ambiente:
+      Basic User .............. no, non crea nulla
+      Environment Maker ....... no, non modifica lo schema
+      System Customizer ....... SI: tabelle, colonne, relazioni, app
+      System Administrator .... solo se deve gestire utenti/impostazioni
+
+Livelli di sicurezza di Dataverse:
+  1. RIGA (quali record): ruoli di sicurezza (propri / business unit /
+     tutti), proprietario del record, team di accesso per singolo record
+     (anche con piu' modelli: Lettori, Collaboratori, Referenti).
+  2. COLONNA (quali campi): profili di sicurezza delle colonne
+     (lettura / modifica / inserimento). Valgono per la persona su tutti
+     i record; esiste anche la condivisione di un campo protetto sul
+     singolo record (da automatizzare).
+  3. INTERFACCIA: moduli, campi nascosti/sola lettura, script.
+     E' comodita', non sicurezza.
+
+Ruolo di sicurezza vs assegnazione sul record:
+  - Ruolo = "cosa sai fare" (sulla persona): app, moduli, operazioni.
+  - Proprietario + team di accesso = "su quale record lo fai".
+  - Esempio Plinning: "Utente assegnatario" = Proprietario della
+    commessa; i membri del progetto = team di accesso.
+
+Per Plinning e' emerso:
+  - Capo commessa dipende dalla commessa (non e' fisso sulla persona);
+  - campi in 3 categorie per un membro: A modificabili, B solo
+    lettura, C riservati;
+  - workflow a fasi con pulsanti (Power Fx) e possibile "matrice delle
+    transizioni" in una tabella di configurazione;
+  - per far lavorare gli utenti SOLO dall'interfaccia: togliere nei
+    ruoli Esporta in Excel / Modifica multipla, limitare le viste,
+    criteri DLP, audit attivo. Il portale maker non e' un problema:
+    senza ruoli da maker l'utente non vede ne' modifica lo schema.
+  (Decisione finale sulla sicurezza dei campi: ancora da prendere.)
+
+
+---------------------------------------------------------------------
+5. LA CARTELLA DI PROGETTO IN LOCALE
+---------------------------------------------------------------------
+Cartella: Desktop\Plinning (creata da Claude, sotto Git, ramo "main").
+
+  Plinning/
+  |-- .git/                 storico di Git (non toccare a mano)
+  |-- .gitignore            esclude bin/ e obj/ (file generati)
+  |-- Plinning.cdsproj      file di progetto (per build/pipeline future)
+  |-- bin/Plinning.zip      pacchetto generato: NON va in Git
+  |-- docs/                 documentazione (questo file)
+  `-- src/                  LA SOLUZIONE in forma leggibile (XML)
+      |-- Entities/         una cartella per tabella (colonne, chiavi,
+      |                     viste, moduli)
+      |-- OptionSets/       scelte globali
+      `-- Other/            Solution.xml (identita' + editore),
+                            Customizations.xml, Relationships/
+
+Importante:
+  - src/ e' il "codice sorgente"; il .zip in bin/ e' il "compilato" e si
+    rigenera in un secondo. Si lavora sempre su src/.
+  - Il .zip contiene gli stessi XML, solo compressi.
+  - Git funziona bene sui file XML (diff riga per riga, merge), non sui .zip.
+  - In Git non va MAI nessun segreto (secret, password, stringhe di
+    connessione).
+
+
+---------------------------------------------------------------------
+6. EDITORE, PREFISSO E SOLUZIONE
+---------------------------------------------------------------------
+Editore (publisher): la "firma" di chi crea i componenti.
+  - Nome: Plinning    Prefisso: pli    Prefisso valori scelta: 21824
+  - Il prefisso finisce nei nomi tecnici (es. pli_trattativa) ed evita
+    conflitti di nomi. Analogia: lo schema "dbo" di SQL, ma qui il
+    prefisso fa parte del nome e non si cambia piu'.
+  - Nel portale il prefisso compare in automatico SOLO se si lavora
+    DENTRO la soluzione (se compare crc5b_ si e' fuori soluzione).
+
+Soluzione: contenitore (elenco) dei componenti del progetto e unita' di
+trasporto tra ambienti.
+  - Nome: Plinning, versione 1.0.0.0, NON gestita (in DEV si lavora
+    sempre non gestita; verso TEST/PROD si esporta GESTITA).
+  - La soluzione referenzia i componenti, non li possiede.
+  - Creare sempre i componenti dall'interno della soluzione.
+  - Una soluzione per applicazione/progetto.
+  - Mai modifiche dirette in TEST/PROD (creano un livello non gestito
+    che nasconde i rilasci successivi).
+
+Errori tipici di import in TEST (es. dopo il lavoro di piu' persone):
+  dipendenze mancanti (componenti creati fuori soluzione), tipo di
+  colonna cambiato, modifiche manuali in TEST, stesso nome con editore
+  diverso, prerequisiti mancanti, versioni/gestita-non gestita mescolate.
+  Prevenzione: lavorare in soluzione, "Mostra dipendenze", Solution
+  Checker, niente modifiche dirette in TEST/PROD.
+
+Lavoro in team (per il futuro):
+  - Modello 1: un DEV condiviso. Niente merge; colonne diverse non vanno
+    in conflitto; lo stesso MODULO aperto e salvato in contemporanea da
+    due persone: l'ultimo salvataggio sovrascrive in silenzio l'altro.
+  - Modello 2: DEV separati + Git (branch, pull request, merge degli
+    XML, import in un ambiente di integrazione). I conflitti emergono
+    al merge e vanno risolti, ma non si perde nulla in silenzio.
+  - Modello 3: dividere le responsabilita' (piu' soluzioni, un
+    "proprietario" dello schema).
+
+
+---------------------------------------------------------------------
+7. IL CICLO DI COSTRUZIONE E DEPLOY
+---------------------------------------------------------------------
+Il ciclo che usiamo per ogni passo:
+
+   src/ (file XML)
+      |  1. Claude scrive/modifica i file
+      v
+   pac solution pack   -->  bin/Plinning.zip
+      |
+      v
+   pac solution import --publish-changes   -->  ambiente DEV
+      |  (stesso meccanismo del pulsante "Importa" del portale;
+      |   un import fallito non modifica nulla)
+      v
+   VERIFICA: pac solution export + unpack in una cartella temporanea,
+             lettura di cio' che Dataverse ha davvero creato
+      |
+      v
+   ALLINEAMENTO: src/ viene sostituita con la versione esportata
+             (contiene anche cio' che Dataverse genera da solo:
+             viste, colonne automatiche, ecc.)
+      |
+      v
+   Commit Git
+
+Se qualcuno modifica qualcosa dal portale:
+  export/sync -> Git mostra esattamente cosa e' cambiato -> si decide se
+  tenerlo (commit) o scartarlo (reimport dai file).
+  A inizio sessione Claude confronta sempre ambiente DEV e file locali.
+
+Come Claude scrive le tabelle nuove:
+  parte da un Entity.xml ESPORTATO da una tabella reale dello stesso
+  ambiente (modello), cosi' il formato e' esattamente quello atteso.
+
+
+---------------------------------------------------------------------
+8. COSA ABBIAMO COSTRUITO (PASSO 1)
+---------------------------------------------------------------------
+Flusso dell'applicazione:
+  gestionale sales --(ordine accettato)--> TRATTATIVA COMMERCIALE
+  --[pulsante Genera commessa]--> COMMESSA operativa
+
+In DEV ora esistono:
+  - Scelta globale "Tipologia commessa" (pli_tipologiacommessa):
+      T&M (218240000), A corpo (218240001)
+  - Tabella "Trattativa commerciale" (pli_trattativa)
+      proprieta' utente/team, audit attivo, colonne:
+        Codice trattativa (colonna principale, testo 20, obbligatoria)
+        Cliente (ricerca su Account, obbligatoria)
+        Rif. ordine, Rif. trattativa (testo 100)
+        Budget ordine (Valuta) + automatiche: Valuta, Tasso di cambio,
+                                              Budget ordine (base) in euro
+        Giornate stimate (decimale, 2 cifre)
+        Tipologia commessa (scelta globale)
+        Stato trattativa: Aperta / Commessa generata / Annullata
+                          (predefinito Aperta, obbligatorio)
+      Chiave univoca: pli_codicetrattativaunivoco su Codice trattativa
+  - Tabella Account (standard) aggiunta alla soluzione:
+      colonna "Sigla cliente" (pli_sigla_cliente, testo 3)
+      chiave univoca: pli_clienteunivoco su Sigla cliente
+  La chiave alternativa = vincolo UNIQUE di SQL. Si crea come oggetto
+  separato (Tabella -> Chiavi -> Nuova chiave), non come opzione della
+  colonna; nasce "In sospeso" e diventa "Attiva" dopo qualche minuto.
+
+Decisioni prese per i passi successivi:
+  - Codice CHI/001/26: progressivo per cliente e per anno. Va generato
+    LATO SERVER (plug-in + tabella contatori), non in JavaScript
+    (salvataggi simultanei -> duplicati). La chiave univoca e' la rete
+    di sicurezza del database.
+  - Una trattativa genera UNA sola commessa: ricerca Commessa ->
+    Trattativa con chiave univoca.
+  - Pulsante "Genera commessa": Power Fx (Patch) nella barra comandi;
+    gira con l'identita' dell'utente; non e' transazionale (va gestito).
+  - L'Utente assegnatario della commessa sara' impostato in base a
+    Dipartimento e Sede della trattativa.
+  - Valute: EUR base; CHF da aggiungere con tasso annuale. Le valute
+    sono DATI: non viaggiano con la soluzione, vanno create in ogni
+    ambiente. I record esistenti mantengono il tasso finche' non vengono
+    modificati.
+  - Visibilita' trattative: Admin tutto; gruppo Commerciale (team
+    collegato a gruppo Entra) crea/legge/modifica tutte le trattative;
+    gli altri nessun accesso.
+
+
+---------------------------------------------------------------------
+9. LEZIONI IMPARATE
+---------------------------------------------------------------------
+  - La lingua base dell'ambiente e' l'italiano (1040): l'inglese (1033)
+    non e' attivo, quindi tutte le etichette vanno in 1040.
+  - Le colonne di tipo Valuta funzionano da file: Dataverse crea da solo
+    Valuta, Tasso di cambio e controvalore (base).
+  - L'import da file NON crea il modulo principale (solo le viste).
+  - Chiave alternativa in XML: serve l'elemento <Name> (nome schema);
+    senza, l'import fallisce con "Object reference not set...".
+  - Account aggiunto con pac solution add-solution-component compare
+    come "guscio" (unmodified="1"): una colonna aggiunta li' viene
+    IGNORATA in silenzio. Per tabelle di sistema: colonna dal portale,
+    poi riallineamento dei file.
+  - Un import "riuscito" non basta: si verifica sempre cosa e' stato
+    davvero creato.
+
+
+---------------------------------------------------------------------
+10. COMANDI DI RIFERIMENTO
+---------------------------------------------------------------------
+  pac solution init --publisher-name Plinning --publisher-prefix pli
+  pac solution pack --zipfile bin\Plinning.zip --folder src --packagetype Unmanaged
+  pac solution import --path bin\Plinning.zip --publish-changes
+  pac solution export --name Plinning --path <cartella>\p.zip
+  pac solution unpack --zipfile <cartella>\p.zip --folder <cartella>\src --packagetype Unmanaged
+  pac solution list
+  pac solution add-solution-component --solutionUniqueName Plinning --component account --componentType 1
+  pac env fetch --xml "<fetch>...</fetch>"      (query FetchXML, sola lettura)
+  pac model list                                (app Model-Driven)
+
+
+---------------------------------------------------------------------
+11. COSE DA FARE (PROSSIMI PASSI)
+---------------------------------------------------------------------
+  [ ] Test della Trattativa (dati di prova, duplicati, obbligatori, valuta)
+      - preferibilmente con modulo principale + app Model-Driven di test
+  [ ] Colonne Dipartimento e Sede (scelte, valori da definire)
+  [ ] Valuta CHF con tasso annuale (in ogni ambiente)
+  [ ] Tabella Commessa + relazione univoca con la Trattativa
+  [ ] Pulsante "Genera commessa" (Power Fx)
+  [ ] Plug-in per il codice trattativa (CHI/001/26) + tabella contatori
+  [ ] Ruoli, team (Commerciale) e sicurezza dei campi
+  [ ] Collegamento del repository a GitHub (repository privato)
